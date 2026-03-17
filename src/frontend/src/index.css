@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    /* Dark theme only – MotivateMe */
+    --background: 0.09 0.025 265;
+    --foreground: 0.97 0 0;
+    --card: 0.13 0.03 265;
+    --card-foreground: 0.97 0 0;
+    --popover: 0.13 0.03 265;
+    --popover-foreground: 0.97 0 0;
+    --primary: 0.49 0.24 278;
+    --primary-foreground: 0.97 0 0;
+    --secondary: 0.17 0.035 265;
+    --secondary-foreground: 0.84 0.02 250;
+    --muted: 0.17 0.035 265;
+    --muted-foreground: 0.6 0.02 250;
+    --accent: 0.49 0.24 278;
+    --accent-foreground: 0.97 0 0;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.97 0 0;
+    --border: 0.27 0.04 255;
+    --input: 0.2 0.04 265;
+    --ring: 0.49 0.24 278;
+    --chart-1: 0.49 0.24 278;
+    --chart-2: 0.57 0.24 350;
+    --chart-3: 0.62 0.22 25;
+    --chart-4: 0.75 0.18 85;
+    --chart-5: 0.55 0.2 180;
+    --sidebar: 0.13 0.03 265;
+    --sidebar-foreground: 0.97 0 0;
+    --sidebar-primary: 0.49 0.24 278;
+    --sidebar-primary-foreground: 0.97 0 0;
+    --sidebar-accent: 0.17 0.035 265;
+    --sidebar-accent-foreground: 0.97 0 0;
+    --sidebar-border: 0.27 0.04 255;
+    --sidebar-ring: 0.49 0.24 278;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: linear-gradient(
+      180deg,
+      oklch(0.09 0.025 265) 0%,
+      oklch(0.07 0.02 265) 100%
+    );
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-devanagari {
+    font-family: "Noto Sans Devanagari", serif;
+  }
+
+  .gradient-rule {
+    background: linear-gradient(
+      90deg,
+      oklch(0.49 0.24 278),
+      oklch(0.57 0.24 350)
+    );
+  }
+
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 24px 48px oklch(0.49 0.24 278 / 0.2);
+  }
+
+  .chip-active {
+    background: oklch(0.49 0.24 278);
+    color: white;
+    border-color: oklch(0.49 0.24 278);
+  }
+
+  .chip-inactive {
+    background: oklch(0.15 0.03 265 / 0.8);
+    color: oklch(0.84 0.02 250);
+    border-color: oklch(0.27 0.04 255);
+  }
+
+  .chip-inactive:hover {
+    background: oklch(0.2 0.04 265);
+    border-color: oklch(0.49 0.24 278 / 0.5);
+    color: white;
+  }
+}
